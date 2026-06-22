@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Solstice</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(180deg, #87ceeb 0%, #fefefe 55%, #fff 100%);
+    }
+
+    .card {
+      width: min(560px, calc(100vw - 32px));
+      background: #ffffffee;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+      padding: 32px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 2.4vw, 2.5rem);
+      color: #102a43;
+    }
+
+    p {
+      margin: 0;
+      color: #334e68;
+      line-height: 1.6;
+    }
+
+    .field {
+      margin-top: 24px;
+      display: grid;
+      gap: 10px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #102a43;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #d9e2ec;
+      border-radius: 14px;
+      font-size: 1rem;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+
+    button {
+      margin-top: 16px;
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      background: #f59e0b;
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .result {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 18px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+      min-height: 72px;
+      display: grid;
+      align-content: center;
+      line-height: 1.6;
+      font-size: 1rem;
+      white-space: pre-wrap;
+    }
+
+    .note {
+      margin-top: 16px;
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <article class="card">
+    <h1>Summer Solstice Calculator</h1>
+    <p>Choose a year and see the summer solstice result provided by SummerSolstice.js.</p>
+
+    <div class="field">
+      <label for="year">Year</label>
+      <input id="year" type="number" min="1900" max="2100" value="2026" />
+      <button id="calculate">Calculate Solstice</button>
+    </div>
+
+    <div class="result" id="result">Enter a year and click the button to see the summer solstice.</div>
+    <p class="note">This page loads SummerSolstice.js from the same folder. If that module exposes a function like <code>getSummerSolstice(year)</code> or <code>SummerSolstice(year)</code>, the result will show the returned value.</p>
+  </article>
+
+  <script src="./SummerSolstice.js"></script>
+  <script>
+    const yearInput = document.getElementById('year');
+    const resultElement = document.getElementById('result');
+    const calculateButton = document.getElementById('calculate');
+
+    function showResult(message) {
+      resultElement.textContent = message;
+    }
+
+    calculateButton.addEventListener('click', () => {
+      const year = Number(yearInput.value) || new Date().getFullYear();
+
+      if (typeof window.getSummerSolstice === 'function') {
+        showResult(String(window.getSummerSolstice(year)));
+        return;
+      }
+
+      if (typeof window.SummerSolstice === 'function') {
+        showResult(String(window.SummerSolstice(year)));
+        return;
+      }
+
+      showResult('SummerSolstice.js loaded, but no compatible function was found. Please implement getSummerSolstice(year) or SummerSolstice(year).');
+    });
+  </script>
+</body>
+</html>
